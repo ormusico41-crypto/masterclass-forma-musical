@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masterclass Interactiva: La Arquitectura de la Música | Colegio CIEDI</title>
+  
+  <!-- Meta SEO & OpenGraph -->
+  <meta name="description" content="Masterclass interactiva y gamificada sobre la forma musical, sintaxis, análisis del motivo de Julio Bas y formas seccionales para estudiantes de música de Colegio CIEDI.">
+  <meta name="theme-color" content="#0F1E36">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Outfit & Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- html2pdf.js para exportación directa a archivo PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            ciedi: {
+              navy: '#0F1E36',
+              navyDeep: '#08101E',
+              navySurface: '#172847',
+              navyLight: '#1E3A66',
+              gold: '#D4AF37',
+              goldLight: '#F59E0B',
+              goldGlow: 'rgba(212, 175, 55, 0.35)',
+              emerald: '#10B981',
+              amber: '#F59E0B',
+              rose: '#EF4444'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Outfit"', 'sans-serif'],
+            serif: ['"Cinzel"', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS Design System -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#08101E] text-slate-100 font-sans min-h-screen flex flex-col selection:bg-amber-400 selection:text-slate-900">
+
+  <!-- =========================================================================
+       CONFETTI CONTAINER
+       ========================================================================= -->
+  <div id="confetti-canvas-container" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
+
+  <!-- =========================================================================
+       HEADER INSTITUCIONAL CIEDI
+       ========================================================================= -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-ciedi-gold/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
+      
+      <!-- Logo Institucional CIEDI en Cabecera -->
+      <div class="flex items-center space-x-4">
+        <a href="#theory-view" class="group transition-transform hover:scale-[1.02] flex items-center">
+          <img src="Logo%20negativo%20horizontal.png" alt="Colegio CIEDI Logo" class="h-10 sm:h-12 w-auto object-contain drop-shadow-[0_2px_12px_rgba(212,175,55,0.25)]">
+        </a>
+        <div class="hidden sm:block border-l border-slate-700/80 pl-3.5">
+          <h1 class="text-sm font-bold font-serif text-slate-100 tracking-wide">La Arquitectura de la Música</h1>
+          <span class="text-xs font-semibold text-amber-400 block font-display">Orlando Gómez Alonso</span>
+        </div>
+      </div>
+
+      <!-- Navegación por Pestañas (SPA) -->
+      <nav class="flex items-center space-x-1.5 sm:space-x-2 bg-slate-900/80 p-1.5 rounded-2xl border border-slate-700/60 no-print">
+        <button data-view="theory" class="nav-tab-btn nav-tab-active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center space-x-2">
+          <span>🏛️</span>
+          <span class="hidden sm:inline">1. Centro</span> Teórico
+        </button>
+        <button data-view="lab" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all duration-300 flex items-center space-x-2">
+          <span>🎧</span>
+          <span class="hidden sm:inline">2. Laboratorio de</span> Escucha
+        </button>
+        <button data-view="evaluation" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all duration-300 flex items-center space-x-2">
+          <span>🎯</span>
+          <span>3. Evaluación</span>
+        </button>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN CONTENT CONTAINER
+       ========================================================================= -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- =======================================================================
+         VISTA 1: CENTRO TEÓRICO & SINTAXIS FORMAL
+         ======================================================================= -->
+    <section id="theory-view" class="space-y-10">
+      
+      <!-- Hero Banner Teórico con Logo Institucional Protagonista en Portada -->
+      <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-ciedi-gold/40 relative overflow-hidden">
+        <div class="absolute -right-16 -bottom-16 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-0 right-0 p-8 opacity-10 pointer-events-none hidden lg:block">
+          <img src="Sintesis%20blanco.png" alt="CIEDI Escudo" class="w-64 h-64 object-contain">
+        </div>
+
+        <div class="relative z-10 max-w-3xl space-y-5">
+          <!-- Logo Oficial en Portada -->
+          <div class="inline-block p-2.5 rounded-2xl bg-slate-900/60 border border-ciedi-gold/30 shadow-lg backdrop-blur-md">
+            <img src="Logo%20negativo%20horizontal.png" alt="Colegio CIEDI - Portada Oficial" class="h-12 sm:h-16 w-auto object-contain filter drop-shadow-[0_4px_16px_rgba(212,175,55,0.3)]">
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full gold-badge text-xs font-bold uppercase tracking-wider">
+              <span>📐 Masterclass Académica de Música</span>
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-extrabold font-serif text-gold-gradient leading-tight">
+              La Forma Musical: El Plano Arquitectónico del Sonido
+            </h2>
+            <p class="text-base sm:text-lg font-semibold text-amber-300 font-display flex items-center space-x-2">
+              <span>Docente:</span>
+              <span class="text-white font-bold tracking-wide underline decoration-amber-400/50 decoration-2">Orlando Gómez Alonso</span>
+            </p>
+          </div>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+            La forma musical no es un molde rígido, sino el <strong class="text-amber-300 font-semibold">proceso dinámico</strong> mediante el cual el discurso sonoro se organiza, segmenta y articula en el tiempo a través de principios de repetición, variación y contraste.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button onclick="switchView('lab')" class="btn-ciedi-gold px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center space-x-2">
+              <span>Explorar Laboratorio de Escucha</span>
+              <span>🎧</span>
+            </button>
+            <button onclick="switchView('evaluation')" class="px-5 py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs sm:text-sm font-bold transition-all flex items-center space-x-2">
+              <span>Ir a la Evaluación Gamificada</span>
+              <span>🎯</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRID DE UNIDADES TEÓRICAS -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+        <!-- UNIDAD 1: JERARQUÍA SINTÁCTICA (LA PIRÁMIDE FORMAL) -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between border border-slate-700/70 space-y-6 relative overflow-hidden">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <img src="Sintesis%20color.png" alt="CIEDI" class="w-5 h-5 object-contain">
+                <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Unidad 1</span>
+              </div>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300 font-semibold">Sintaxis Formal</span>
+            </div>
+            <h3 class="text-2xl font-bold font-serif text-white">La Pirámide Sintáctica de la Música</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Desde la célula indivisible hasta la obra monumental, la estructura musical se articula en una rigurosa jerarquía orgánica:
+            </p>
+          </div>
+
+          <!-- Pirámide Interactiva Visual (7 Niveles Sintácticos) -->
+          <div class="space-y-2">
+            
+            <!-- Nivel 7: Obra -->
+            <div class="p-3 rounded-xl bg-gradient-to-r from-amber-950/80 via-yellow-900/50 to-amber-800/40 border border-ciedi-gold/60 flex items-center justify-between transition-all hover:translate-x-1 shadow-lg shadow-amber-500/10">
+              <div class="flex items-center space-x-3">
+                <span class="w-7 h-7 rounded-lg bg-amber-500/30 text-amber-300 font-bold text-xs flex items-center justify-center border border-amber-400/40">7</span>
+                <div>
+                  <h4 class="font-bold text-sm text-amber-200">Obra (Macroestructura Total)</h4>
+                  <p class="text-xs text-amber-300/80">La totalidad orgánica de la composición musical (Sinfonía, Concierto, Canción, Suite).</p>
+                </div>
+              </div>
+              <span class="text-[10px] bg-amber-400/20 text-amber-300 px-2 py-0.5 rounded font-bold uppercase tracking-wider">Totalidad</span>
+            </div>
+
+            <!-- Nivel 6: Movimiento -->
+            <div class="p-3 rounded-xl bg-gradient-to-r from-purple-900/60 to-purple-800/40 border border-purple-500/40 flex items-center justify-between transition-all hover:translate-x-1">
+              <div class="flex items-center space-x-3">
+                <span class="w-7 h-7 rounded-lg bg-purple-500/30 text-purple-300 font-bold text-xs flex items-center justify-center">6</span>
+                <div>
+                  <h4 class="font-bold text-sm text-purple-200">Movimiento</h4>
+                  <p class="text-xs text-purple-300/80">Parte independiente, autónoma y completa dentro de una gran obra instrumental.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Nivel 5: Sección -->
+            <div class="p-3 rounded-xl bg-gradient-to-r from-indigo-900/60 to-indigo-800/40 border border-indigo-500/40 flex items-center justify-between transition-all hover:translate-x-1">
+              <div class="flex items-center space-x-3">
+                <span class="w-7 h-7 rounded-lg bg-indigo-500/30 text-indigo-300 font-bold text-xs flex items-center justify-center">5</span>
+                <div>
+                  <h4 class="font-bold text-sm text-indigo-200">Sección (Bloque Temático)</h4>
+                  <p class="text-xs text-indigo-300/80">Agrupación de períodos que forman un bloque formal completo (Sección A, B, C).</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Nivel 4: Período -->
+            <div class="p-3 rounded-xl bg-gradient-to-r from-emerald-900/60 to-teal-800/40 border border-emerald-500/40 flex items-center justify-between transition-all hover:translate-x-1">
+              <div class="flex items-center space-x-3">
+                <span class="w-7 h-7 rounded-lg bg-emerald-500/30 text-emerald-300 font-bold text-xs flex items-center justify-center">4</span>
+                <div>
+                  <h4 class="font-bold text-sm text-emerald-200">Período (~8 a 16 Compases)</h4>
+                  <p class="text-xs text-emerald-300/80">Unión de Frase Antecedente (pregunta/semicadencia) y Frase Consecuente (respuesta/cadencia).</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Nivel 3: Frase -->
+            <div class="p-3 rounded-xl bg-gradient-to-r from-blue-900/60 to-blue-800/40 border border-blue-500/40 flex items-center justify-between transition-all hover:translate-x-1">
+              <div class="flex items-center space-x-3">
+                <span class="w-7 h-7 rounded-lg bg-blue-500/30 text-blue-300 font-bold text-xs flex items-center justify-center">3</span>
+                <div>
+                  <h4 class="font-bold text-sm text-blue-200">Frase (~4 a 8 Compases)</h4>
+                  <p class="text-xs text-blue-300/80">Unidad melódica y armónica con sentido musical completo.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Nivel 2: Semifrase / Inciso -->
+            <div class="p-3 rounded-xl bg-gradient-to-r from-cyan-900/60 to-cyan-800/40 border border-cyan-500/40 flex items-center justify-between transition-all hover:translate-x-1">
+              <div class="flex items-center space-x-3">
+                <span class="w-7 h-7 rounded-lg bg-cyan-500/30 text-cyan-300 font-bold text-xs flex items-center justify-center">2</span>
+                <div>
+                  <h4 class="font-bold text-sm text-cyan-200">Semifrase / Inciso (~2 Compases)</h4>
+                  <p class="text-xs text-cyan-300/80">Suma de dos o más motivos interconectados.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Nivel 1: Motivo -->
+            <div class="p-3 rounded-xl bg-gradient-to-r from-amber-900/60 to-amber-800/40 border border-amber-500/50 flex items-center justify-between shadow-lg shadow-amber-500/10 transition-all hover:translate-x-1">
+              <div class="flex items-center space-x-3">
+                <span class="w-7 h-7 rounded-lg bg-amber-500/30 text-amber-300 font-bold text-xs flex items-center justify-center">1</span>
+                <div>
+                  <h4 class="font-bold text-sm text-amber-200">Motivo (Unidad Mínima Significativa)</h4>
+                  <p class="text-xs text-amber-300/90 font-medium">Célula con perfil rítmico e interválico característico con sentido propio.</p>
+                </div>
+              </div>
+              <span class="text-xs bg-amber-400/20 text-amber-300 px-2 py-1 rounded font-bold">Núcleo</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- UNIDAD 2: DINÁMICA DEL MOTIVO (TEORÍA DE JULIO BAS) -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between border border-slate-700/70 space-y-6 relative overflow-hidden">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <img src="Sintesis%20color.png" alt="CIEDI" class="w-5 h-5 object-contain">
+                <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Unidad 2</span>
+              </div>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 font-semibold">Teoría de Julio Bas</span>
+            </div>
+            <h3 class="text-2xl font-bold font-serif text-white">Anatomía Dinámica: El Dar y el Alzar</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              El maestro <strong>Julio Bas</strong> define el motivo como una oscilación entre la energía cinética del <em>Alzar</em> y la gravedad del <em>Dar</em>:
+            </p>
+          </div>
+
+          <!-- Comparativa Dar vs Alzar -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-sky-950/40 border border-sky-500/30 space-y-2">
+              <div class="flex items-center space-x-2 text-sky-300 font-bold text-sm">
+                <span>🚀</span>
+                <h4>El Alzar (Levare)</h4>
+              </div>
+              <ul class="text-xs text-slate-300 space-y-1">
+                <li>• <strong>Fase:</strong> Ligera, activa y flexible.</li>
+                <li>• <strong>Métrica:</strong> Tiempo o parte débil.</li>
+                <li>• <strong>Figuras:</strong> Menor duración (rápidas).</li>
+                <li>• <strong>Efecto:</strong> Impulso cinético.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-amber-950/40 border border-amber-500/30 space-y-2">
+              <div class="flex items-center space-x-2 text-amber-300 font-bold text-sm">
+                <span>⚓</span>
+                <h4>El Dar (Peso)</h4>
+              </div>
+              <ul class="text-xs text-slate-300 space-y-1">
+                <li>• <strong>Fase:</strong> Sólida y estable.</li>
+                <li>• <strong>Métrica:</strong> Tiempo acentuado (fuerte).</li>
+                <li>• <strong>Figuras:</strong> Mayor duración / reposo.</li>
+                <li>• <strong>Efecto:</strong> Caída y resolución.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- SIMULADOR INTERACTIVO DE COMPENSACIÓN DE FUERZAS -->
+          <div class="p-4 rounded-2xl bg-slate-900/90 border border-ciedi-gold/30 space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-amber-300">Compensación de Fuerzas (Ley de Bas):</span>
+              <span class="text-slate-400">Dimensión total constante</span>
+            </div>
+
+            <!-- Slider interactivo -->
+            <div class="space-y-1">
+              <input type="range" id="alzar-slider" min="15" max="85" value="65" class="w-full accent-amber-400 cursor-pointer">
+              <div class="flex justify-between text-[11px] text-slate-400">
+                <span>Alzar: <strong id="alzar-val-label" class="text-sky-300">65%</strong></span>
+                <span>Dar: <strong id="dar-val-label" class="text-amber-300">35%</strong></span>
+              </div>
+            </div>
+
+            <!-- Barra de balance visual -->
+            <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden flex">
+              <div id="alzar-meter" class="h-full meter-alzar transition-all duration-150" style="width: 65%;"></div>
+              <div id="dar-meter" class="h-full meter-dar transition-all duration-150" style="width: 35%;"></div>
+            </div>
+
+            <div class="pt-2 flex items-center justify-between">
+              <p class="text-[11px] text-slate-400 italic">"Si el Alzar se alarga, el Dar se acorta para mantener el equilibrio."</p>
+              <button id="btn-play-balance" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/40 text-amber-300 border border-amber-400/40 text-xs font-bold transition-all flex items-center space-x-1.5">
+                <span>🔊</span>
+                <span>Escuchar Síntesis</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- FILA DE UNIDADES TEÓRICAS 3 Y 4 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+        <!-- UNIDAD 3: CLASIFICACIÓN DE MOTIVOS SEGÚN SU ATAQUE & DESINENCIA -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-700/70 space-y-6">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <img src="Sintesis%20color.png" alt="CIEDI" class="w-5 h-5 object-contain">
+                <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Unidad 3</span>
+              </div>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">Tipología Motívica</span>
+            </div>
+            <h3 class="text-2xl font-bold font-serif text-white">Ataque y Desinencia del Motivo</h3>
+            <p class="text-slate-300 text-sm">Clasificación según el punto métrico en que inicia y concluye el motivo:</p>
+          </div>
+
+          <!-- Grid de 3 tipos de ataque -->
+          <div class="space-y-3">
+            
+            <!-- Tético -->
+            <div class="p-3.5 rounded-2xl bg-slate-900/70 border border-slate-700 flex items-center justify-between hover:border-amber-400/50 transition-all">
+              <div class="space-y-0.5">
+                <div class="flex items-center space-x-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <h4 class="font-bold text-sm text-white">Motivo Tético</h4>
+                </div>
+                <p class="text-xs text-slate-400">Inicia exactamente en el <strong>tiempo fuerte (Dar)</strong> del compás.</p>
+              </div>
+              <button data-motif="tetico" class="btn-play-motif px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold hover:bg-amber-500/40 transition-all">
+                ▶ Probar
+              </button>
+            </div>
+
+            <!-- Anacrúsico -->
+            <div class="p-3.5 rounded-2xl bg-slate-900/70 border border-slate-700 flex items-center justify-between hover:border-sky-400/50 transition-all">
+              <div class="space-y-0.5">
+                <div class="flex items-center space-x-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+                  <h4 class="font-bold text-sm text-white">Motivo Anacrúsico</h4>
+                </div>
+                <p class="text-xs text-slate-400">Inicia en <strong>tiempo débil (Alzar)</strong> antes del tiempo fuerte.</p>
+              </div>
+              <button data-motif="anacrusico" class="btn-play-motif px-3 py-1 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/30 text-xs font-bold hover:bg-sky-500/40 transition-all">
+                ▶ Probar
+              </button>
+            </div>
+
+            <!-- Acéfalo -->
+            <div class="p-3.5 rounded-2xl bg-slate-900/70 border border-slate-700 flex items-center justify-between hover:border-purple-400/50 transition-all">
+              <div class="space-y-0.5">
+                <div class="flex items-center space-x-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
+                  <h4 class="font-bold text-sm text-white">Motivo Acéfalo ("Sin Cabeza")</h4>
+                </div>
+                <p class="text-xs text-slate-400">El tiempo fuerte inicial está ocupado por un <strong>silencio</strong>.</p>
+              </div>
+              <button data-motif="acefalo" class="btn-play-motif px-3 py-1 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 text-xs font-bold hover:bg-purple-500/40 transition-all">
+                ▶ Probar
+              </button>
+            </div>
+
+          </div>
+
+          <!-- Terminaciones Masculina y Femenina -->
+          <div class="pt-2 border-t border-slate-700/60">
+            <h4 class="text-xs font-bold uppercase text-amber-300 tracking-wider mb-2">Desinencia (Terminación)</h4>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="p-2.5 rounded-xl bg-slate-800/60 border border-slate-700">
+                <strong class="text-white block">Masculina (Conclusiva)</strong>
+                <span class="text-slate-400">Termina en el tiempo acentuado o fuerte (impacto seco).</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-800/60 border border-slate-700">
+                <strong class="text-white block">Femenina (Suspensiva)</strong>
+                <span class="text-slate-400">Termina después del acento en parte débil (desvanecimiento).</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- UNIDAD 4: ANATOMÍA DE LA CANCIÓN POPULAR -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-700/70 space-y-6">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <img src="Sintesis%20color.png" alt="CIEDI" class="w-5 h-5 object-contain">
+                <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Unidad 4</span>
+              </div>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 font-semibold">Música Popular & Estándares</span>
+            </div>
+            <h3 class="text-2xl font-bold font-serif text-white">Anatomía de la Canción Popular</h3>
+            <p class="text-slate-300 text-sm">Estructura moderna de producción y composición de canciones:</p>
+          </div>
+
+          <!-- Diagrama de Secciones de Canción Popular -->
+          <div class="flex flex-wrap gap-1.5 p-3 rounded-2xl bg-slate-900/80 border border-slate-700 text-center font-bold text-xs">
+            <span class="px-2.5 py-1.5 rounded-lg form-block-intro">Intro</span>
+            <span class="px-2.5 py-1.5 rounded-lg form-block-a">Verso</span>
+            <span class="px-2.5 py-1.5 rounded-lg bg-amber-600 text-white">Precoro</span>
+            <span class="px-2.5 py-1.5 rounded-lg form-block-b">Coro (Hook)</span>
+            <span class="px-2.5 py-1.5 rounded-lg form-block-a">Verso</span>
+            <span class="px-2.5 py-1.5 rounded-lg bg-amber-600 text-white">Precoro</span>
+            <span class="px-2.5 py-1.5 rounded-lg form-block-b">Coro</span>
+            <span class="px-2.5 py-1.5 rounded-lg form-block-c">Puente (Steg)</span>
+            <span class="px-2.5 py-1.5 rounded-lg form-block-b">Coro</span>
+            <span class="px-2.5 py-1.5 rounded-lg form-block-outro">Outro</span>
+          </div>
+
+          <!-- Glosario de Secciones -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700/60">
+              <strong class="text-amber-300 block">Precoro (Build):</strong>
+              <span class="text-slate-300">Conector armónico y rítmico que eleva la tensión hacia el coro.</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700/60">
+              <strong class="text-pink-300 block">Coro / Hook:</strong>
+              <span class="text-slate-300">Epicentro emocional, con la melodía más pegajosa e invariable.</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700/60">
+              <strong class="text-emerald-300 block">Puente (Bridge / Steg):</strong>
+              <span class="text-slate-300">Máximo contraste a 2/3 de la canción. Modula o cambia el ritmo.</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700/60">
+              <strong class="text-purple-300 block">Outro:</strong>
+              <span class="text-slate-300">Cierre de la obra, frecuentemente con desvanecimiento (fade out).</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =======================================================================
+         VISTA 2: LABORATORIO DE ESCUCHA & ANÁLISIS VISUAL
+         ======================================================================= -->
+    <section id="listening-lab-view" class="hidden space-y-10">
+      
+      <!-- Header del Laboratorio con Logo Institucional -->
+      <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-ciedi-gold/40 relative overflow-hidden">
+        <div class="absolute top-4 right-6 opacity-15 hidden md:block">
+          <img src="Logo%20negativo%20vertical.png" alt="CIEDI" class="h-28 w-auto object-contain">
+        </div>
+        <div class="max-w-3xl space-y-3">
+          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full gold-badge text-xs font-bold uppercase tracking-wider">
+            <span>🎧 Visual Score Lab • Colegio CIEDI</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold font-serif text-gold-gradient">
+            Laboratorio de Formas Seccionales & Análisis Visual
+          </h2>
+          <p class="text-slate-300 text-base leading-relaxed">
+            Explora las 6 grandes estructuras formales de la música occidental a través de diagramas arquitectónicos de bloques coloreados y análisis visual de partituras.
+          </p>
+        </div>
+      </div>
+
+      <!-- GRID DE LAS 6 FORMAS SECCIONALES -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- 1. FORMA ESTRÓFICA (AAA...) -->
+        <div class="form-visual-card glass-card rounded-3xl p-6 border border-slate-700/70 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-400 uppercase">Forma 1</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 font-semibold">AAA...</span>
+            </div>
+            <h3 class="text-xl font-bold font-serif text-white">Forma Estrófica</h3>
+            <p class="text-slate-300 text-xs leading-relaxed">
+              Repetición de una misma sección musical con diferente texto poético en cada iteración, claramente visible en la partitura.
+            </p>
+            
+            <!-- Diagrama de Bloques -->
+            <div class="flex space-x-1.5 py-1">
+              <span class="form-block-interactive flex-1 py-1.5 rounded-lg form-block-a text-center font-bold text-xs cursor-pointer">[A] Estrofa 1</span>
+              <span class="form-block-interactive flex-1 py-1.5 rounded-lg form-block-a text-center font-bold text-xs cursor-pointer">[A] Estrofa 2</span>
+              <span class="form-block-interactive flex-1 py-1.5 rounded-lg form-block-a text-center font-bold text-xs cursor-pointer">[A] Estrofa 3</span>
+            </div>
+
+            <!-- Video Embed Responsive con Enlace Directo -->
+            <div class="space-y-2">
+              <div class="aspect-video w-full rounded-xl overflow-hidden border border-slate-700 bg-slate-900 shadow-lg">
+                <iframe class="w-full h-full" src="https://www.youtube.com/embed/fhUP8n6b3dc" title="DEI forma Musical A A A DEI" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              </div>
+              <a href="https://www.youtube.com/watch?v=fhUP8n6b3dc" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-lg bg-red-600/20 hover:bg-red-600/40 border border-red-500/40 text-red-300 text-xs font-bold transition-all flex items-center justify-center space-x-2">
+                <span>▶ Abrir Video en YouTube</span>
+                <span class="text-[10px]">↗</span>
+              </a>
+            </div>
+          </div>
+          <div class="text-[11px] text-slate-400 border-t border-slate-800 pt-2 flex items-center justify-between">
+            <span class="truncate">Obra: <em>DEI forma Musical A A A</em></span>
+            <span class="text-amber-400 font-mono text-[10px] ml-2 flex-shrink-0">fhUP8n6b3dc</span>
+          </div>
+        </div>
+
+        <!-- 2. FORMA BINARIA (AB) -->
+        <div class="form-visual-card glass-card rounded-3xl p-6 border border-slate-700/70 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-400 uppercase">Forma 2</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-pink-500/20 text-pink-300 font-semibold">A - B</span>
+            </div>
+            <h3 class="text-xl font-bold font-serif text-white">Forma Binaria</h3>
+            <p class="text-slate-300 text-xs leading-relaxed">
+              Estructura bipartita dividida en dos secciones diferenciadas y contrastantes (A y B) con partitura analítica.
+            </p>
+            
+            <!-- Diagrama de Bloques -->
+            <div class="flex space-x-1.5 py-1">
+              <span class="form-block-interactive flex-1 py-1.5 rounded-lg form-block-a text-center font-bold text-xs cursor-pointer">Sección A</span>
+              <span class="form-block-interactive flex-1 py-1.5 rounded-lg form-block-b text-center font-bold text-xs cursor-pointer">Sección B</span>
+            </div>
+
+            <!-- Video Embed Responsive con Enlace Directo -->
+            <div class="space-y-2">
+              <div class="aspect-video w-full rounded-xl overflow-hidden border border-slate-700 bg-slate-900 shadow-lg">
+                <iframe class="w-full h-full" src="https://www.youtube.com/embed/ikolMzoG4wQ" title="Forma Binaria con Partitura" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              </div>
+              <a href="https://www.youtube.com/watch?v=ikolMzoG4wQ" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-lg bg-red-600/20 hover:bg-red-600/40 border border-red-500/40 text-red-300 text-xs font-bold transition-all flex items-center justify-center space-x-2">
+                <span>▶ Abrir Video en YouTube</span>
+                <span class="text-[10px]">↗</span>
+              </a>
+            </div>
+          </div>
+          <div class="text-[11px] text-slate-400 border-t border-slate-800 pt-2 flex items-center justify-between">
+            <span class="truncate">Obra: <em>Forma Binaria (Rodrigo Cerda)</em></span>
+            <span class="text-amber-400 font-mono text-[10px] ml-2 flex-shrink-0">ikolMzoG4wQ</span>
+          </div>
+        </div>
+
+        <!-- 3. FORMA TERNARIA (ABA) -->
+        <div class="form-visual-card glass-card rounded-3xl p-6 border border-slate-700/70 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-400 uppercase">Forma 3</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">A - B - A</span>
+            </div>
+            <h3 class="text-xl font-bold font-serif text-white">Forma Ternaria (Lied)</h3>
+            <p class="text-slate-300 text-xs leading-relaxed">
+              Exposición del tema (A), sección central de contraste (B) y reexposición del tema original (A).
+            </p>
+            
+            <!-- Diagrama de Bloques -->
+            <div class="flex space-x-1.5 py-1">
+              <span class="form-block-interactive flex-1 py-1.5 rounded-lg form-block-a text-center font-bold text-xs cursor-pointer">[A] Tema</span>
+              <span class="form-block-interactive flex-1 py-1.5 rounded-lg form-block-b text-center font-bold text-xs cursor-pointer">[B] Contraste</span>
+              <span class="form-block-interactive flex-1 py-1.5 rounded-lg form-block-a text-center font-bold text-xs cursor-pointer">[A] Retorno</span>
+            </div>
+
+            <!-- Video Embed Responsive con Enlace Directo -->
+            <div class="space-y-2">
+              <div class="aspect-video w-full rounded-xl overflow-hidden border border-slate-700 bg-slate-900 shadow-lg">
+                <iframe class="w-full h-full" src="https://www.youtube.com/embed/CKigV11aU64" title="Forma Ternaria A-B-A" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              </div>
+              <a href="https://www.youtube.com/watch?v=CKigV11aU64" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-lg bg-red-600/20 hover:bg-red-600/40 border border-red-500/40 text-red-300 text-xs font-bold transition-all flex items-center justify-center space-x-2">
+                <span>▶ Abrir Video en YouTube</span>
+                <span class="text-[10px]">↗</span>
+              </a>
+            </div>
+          </div>
+          <div class="text-[11px] text-slate-400 border-t border-slate-800 pt-2 flex items-center justify-between">
+            <span class="truncate">Obra: <em>Forma Ternaria A-B-A (Mara69)</em></span>
+            <span class="text-amber-400 font-mono text-[10px] ml-2 flex-shrink-0">CKigV11aU64</span>
+          </div>
+        </div>
+
+        <!-- 4. FORMULARIO AABA (32 COMPASES) -->
+        <div class="form-visual-card glass-card rounded-3xl p-6 border border-slate-700/70 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-400 uppercase">Forma 4</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold">A - A - B - A</span>
+            </div>
+            <h3 class="text-xl font-bold font-serif text-white">Formulario AABA (Standard)</h3>
+            <p class="text-slate-300 text-xs leading-relaxed">
+              Standard de 32 compases: Dos frases idénticas (AA), puente de contraste armónico (B) y retorno conclusivo (A).
+            </p>
+            
+            <!-- Diagrama de Bloques -->
+            <div class="flex space-x-1.5 py-1">
+              <span class="form-block-interactive flex-1 py-1.5 rounded-lg form-block-a text-center font-bold text-xs cursor-pointer">A (8c)</span>
+              <span class="form-block-interactive flex-1 py-1.5 rounded-lg form-block-a text-center font-bold text-xs cursor-pointer">A (8c)</span>
+              <span class="form-block-interactive flex-1 py-1.5 rounded-lg form-block-b text-center font-bold text-xs cursor-pointer">B (8c)</span>
+              <span class="form-block-interactive flex-1 py-1.5 rounded-lg form-block-a text-center font-bold text-xs cursor-pointer">A (8c)</span>
+            </div>
+
+            <!-- Video Embed Responsive con Enlace Directo -->
+            <div class="space-y-2">
+              <div class="aspect-video w-full rounded-xl overflow-hidden border border-slate-700 bg-slate-900 shadow-lg">
+                <iframe class="w-full h-full" src="https://www.youtube.com/embed/hMQkhLL0Z5s" title="From Me to You The Beatles Estructura AABA" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              </div>
+              <a href="https://www.youtube.com/watch?v=hMQkhLL0Z5s" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-lg bg-red-600/20 hover:bg-red-600/40 border border-red-500/40 text-red-300 text-xs font-bold transition-all flex items-center justify-center space-x-2">
+                <span>▶ Abrir Video en YouTube</span>
+                <span class="text-[10px]">↗</span>
+              </a>
+            </div>
+          </div>
+          <div class="text-[11px] text-slate-400 border-t border-slate-800 pt-2 flex items-center justify-between">
+            <span class="truncate">Obra: <em>The Beatles: From Me to You (AABA)</em></span>
+            <span class="text-amber-400 font-mono text-[10px] ml-2 flex-shrink-0">hMQkhLL0Z5s</span>
+          </div>
+        </div>
+
+        <!-- 5. RONDÓ (ABACADA) -->
+        <div class="form-visual-card glass-card rounded-3xl p-6 border border-slate-700/70 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-400 uppercase">Forma 5</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-semibold">ABACADA</span>
+            </div>
+            <h3 class="text-xl font-bold font-serif text-white">Rondó Clásico</h3>
+            <p class="text-slate-300 text-xs leading-relaxed">
+              El tema principal (Estribillo A) retorna cíclicamente alternando con episodios contrastantes (B, C, D).
+            </p>
+            
+            <!-- Diagrama de Bloques -->
+            <div class="flex space-x-1 py-1 text-[11px]">
+              <span class="form-block-interactive flex-1 py-1 rounded form-block-a text-center font-bold">A</span>
+              <span class="form-block-interactive flex-1 py-1 rounded form-block-b text-center font-bold">B</span>
+              <span class="form-block-interactive flex-1 py-1 rounded form-block-a text-center font-bold">A</span>
+              <span class="form-block-interactive flex-1 py-1 rounded form-block-c text-center font-bold">C</span>
+              <span class="form-block-interactive flex-1 py-1 rounded form-block-a text-center font-bold">A</span>
+            </div>
+
+            <!-- Video Embed Responsive con Enlace Directo -->
+            <div class="space-y-2">
+              <div class="aspect-video w-full rounded-xl overflow-hidden border border-slate-700 bg-slate-900 shadow-lg">
+                <iframe class="w-full h-full" src="https://www.youtube.com/embed/k86WzAAqrmk" title="Forma Rondo Tierrablanca" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              </div>
+              <a href="https://www.youtube.com/watch?v=k86WzAAqrmk" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-lg bg-red-600/20 hover:bg-red-600/40 border border-red-500/40 text-red-300 text-xs font-bold transition-all flex items-center justify-center space-x-2">
+                <span>▶ Abrir Video en YouTube</span>
+                <span class="text-[10px]">↗</span>
+              </a>
+            </div>
+          </div>
+          <div class="text-[11px] text-slate-400 border-t border-slate-800 pt-2 flex items-center justify-between">
+            <span class="truncate">Obra: <em>Forma Rondó (Tierrablanca Con Puntillo)</em></span>
+            <span class="text-amber-400 font-mono text-[10px] ml-2 flex-shrink-0">k86WzAAqrmk</span>
+          </div>
+        </div>
+
+        <!-- 6. FORMA SONATA -->
+        <div class="form-visual-card glass-card rounded-3xl p-6 border border-slate-700/70 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-400 uppercase">Forma 6</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 font-semibold">Gran Forma</span>
+            </div>
+            <h3 class="text-xl font-bold font-serif text-white">Forma Sonata</h3>
+            <p class="text-slate-300 text-xs leading-relaxed">
+              Conflicto tonal y temático dramático: Exposición (Tema A y B), Desarrollo (tensión armónica) y Reexposición resolutiva.
+            </p>
+            
+            <!-- Diagrama de Bloques -->
+            <div class="flex space-x-1.5 py-1">
+              <span class="form-block-interactive flex-1 py-1.5 rounded-lg form-block-a text-center font-bold text-xs cursor-pointer">Exposición</span>
+              <span class="form-block-interactive flex-1 py-1.5 rounded-lg form-block-b text-center font-bold text-xs cursor-pointer">Desarrollo</span>
+              <span class="form-block-interactive flex-1 py-1.5 rounded-lg form-block-c text-center font-bold text-xs cursor-pointer">Reexposición</span>
+            </div>
+
+            <!-- Video Embed Responsive con Enlace Directo -->
+            <div class="space-y-2">
+              <div class="aspect-video w-full rounded-xl overflow-hidden border border-slate-700 bg-slate-900 shadow-lg">
+                <iframe class="w-full h-full" src="https://www.youtube.com/embed/esPDnZvhnzs" title="La forma de sonata y sus conceptos clave" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              </div>
+              <a href="https://www.youtube.com/watch?v=esPDnZvhnzs" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-lg bg-red-600/20 hover:bg-red-600/40 border border-red-500/40 text-red-300 text-xs font-bold transition-all flex items-center justify-center space-x-2">
+                <span>▶ Abrir Video en YouTube</span>
+                <span class="text-[10px]">↗</span>
+              </a>
+            </div>
+          </div>
+          <div class="text-[11px] text-slate-400 border-t border-slate-800 pt-2 flex items-center justify-between">
+            <span class="truncate">Obra: <em>La forma de sonata y conceptos clave (R. Fernández)</em></span>
+            <span class="text-amber-400 font-mono text-[10px] ml-2 flex-shrink-0">esPDnZvhnzs</span>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =======================================================================
+         VISTA 3: ZONA DE EVALUACIÓN GAMIFICADA
+         ======================================================================= -->
+    <section id="evaluation-view" class="hidden space-y-10">
+      
+      <!-- PASO 1: TARJETA DE REGISTRO DEL ESTUDIANTE -->
+      <div id="registration-card" class="max-w-2xl mx-auto glass-panel rounded-3xl p-8 sm:p-10 border border-ciedi-gold/40 space-y-6 shadow-2xl relative overflow-hidden">
+        <div class="text-center space-y-3">
+          <!-- Logo CIEDI en el Formulario de Registro -->
+          <div class="flex justify-center">
+            <img src="Logo%20negativo%20horizontal.png" alt="Colegio CIEDI" class="h-10 sm:h-12 w-auto object-contain">
+          </div>
+          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full gold-badge text-xs font-bold uppercase tracking-wider">
+            <span>🎯 Registro Oficial de Evaluación</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold font-serif text-gold-gradient">Evaluación de la Masterclass</h2>
+          <p class="text-slate-300 text-sm">
+            Completa tus datos para ingresar al banco de 20 preguntas y obtener tu reporte dinámico oficial.
+          </p>
+        </div>
+
+        <form onsubmit="event.preventDefault()" class="space-y-5">
+          <!-- Nombre -->
+          <div class="space-y-1.5">
+            <label for="student-name" class="block text-xs font-bold uppercase text-amber-300 tracking-wider">Nombre Completo del Estudiante *</label>
+            <input type="text" id="student-name" placeholder="Ej: Santiago Morales Rodríguez" required class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-all text-sm font-medium">
+          </div>
+
+          <!-- Curso / Grado (Texto Libre para cualquier nivel de bachillerato) -->
+          <div class="space-y-1.5">
+            <label for="student-course" class="block text-xs font-bold uppercase text-amber-300 tracking-wider">Curso / Grado del Estudiante *</label>
+            <input type="text" id="student-course" placeholder="Ej: Grado 10°, Grado 11°, 9A, Bachillerato..." required class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-all text-sm font-medium">
+          </div>
+
+          <!-- Reflexión Pedagógica -->
+          <div class="space-y-1.5">
+            <label for="student-reflection" class="block text-xs font-bold uppercase text-amber-300 tracking-wider">Breve explicación del proceso de aprendizaje (¿Qué significa analizar la estructura formal de una obra?) *</label>
+            <textarea id="student-reflection" rows="3" placeholder="Explica con tus palabras la importancia de comprender la arquitectura y sintaxis de una obra musical..." required class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-all text-sm font-medium"></textarea>
+          </div>
+
+          <!-- Botón de Inicio Siempre Activo -->
+          <div class="space-y-3 pt-2">
+            <button id="btn-start-quiz" type="button" class="btn-ciedi-gold glow-gold-pulse w-full py-4 rounded-xl text-base font-bold flex items-center justify-center space-x-2 cursor-pointer shadow-xl hover:scale-[1.02] transition-all">
+              <span>Iniciar Evaluación de 20 Preguntas</span>
+              <span>⚡</span>
+            </button>
+            <p class="text-[11px] text-center text-slate-400">
+              * Ingresa tu nombre y grado para personalizar tu Reporte Oficial y Tarjeta de Rendimiento CIEDI.
+            </p>
+          </div>
+        </form>
+      </div>
+
+      <!-- PASO 2: ZONA ACTIVA DEL QUIZ (Renderizado de 1 en 1) -->
+      <div id="quiz-active-zone" class="hidden max-w-3xl mx-auto space-y-6">
+        
+        <!-- Barra de Progreso Superior -->
+        <div class="glass-panel p-4 rounded-2xl border border-slate-700/80 space-y-2">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <div class="flex items-center space-x-2">
+              <img src="Sintesis%20blanco.png" alt="CIEDI" class="w-4 h-4 object-contain">
+              <span id="quiz-progress-text" class="text-amber-400">Pregunta 1 de 20</span>
+            </div>
+            <span id="quiz-question-number" class="text-slate-400 uppercase tracking-wider text-[11px]">Sintaxis Formal</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-slate-900 overflow-hidden border border-slate-800">
+            <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-amber-400 via-emerald-400 to-emerald-500 transition-all duration-500 ease-out" style="width: 5%;"></div>
+          </div>
+        </div>
+
+        <!-- Tarjeta de Pregunta -->
+        <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-ciedi-gold/40 space-y-6">
+          <h3 id="quiz-question-title" class="text-xl sm:text-2xl font-bold font-serif text-white leading-relaxed">
+            ¿Cargando pregunta...?
+          </h3>
+
+          <!-- Contenedor de Opciones Múltiples (4 Opciones) -->
+          <div id="quiz-options-container" class="space-y-3">
+            <!-- Las opciones se inyectan dinámicamente -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- PASO 3: REPORTE DE DESEMPEÑO DINÁMICO (CERTIFICADO IMPRIMIBLE) -->
+      <div id="results-report-zone" class="hidden max-w-4xl mx-auto space-y-8">
+        
+        <!-- Tarjeta de Reporte Oficial CIEDI -->
+        <div id="report-card-container" class="rounded-3xl p-8 transition-all duration-500 shadow-2xl relative overflow-hidden print-certificate-container">
+          
+          <!-- Encabezado del Certificado con Logo Principal -->
+          <div class="flex flex-col sm:flex-row items-center justify-between pb-6 border-b border-slate-700/60 gap-4">
+            <div class="flex items-center space-x-4">
+              <!-- Logo CIEDI Oficial en el Certificado -->
+              <img src="Logo%20negativo%20horizontal.png" alt="Colegio CIEDI" class="h-12 sm:h-14 w-auto object-contain print:hidden">
+              <img src="Logo%20principal%20horizontal.png" alt="Colegio CIEDI" class="h-12 sm:h-14 w-auto object-contain hidden print:block">
+              
+              <div>
+                <span class="text-xs uppercase tracking-widest font-bold text-amber-400 block font-display">Colegio CIEDI • Masterclass de Música</span>
+                <h3 class="text-xl font-bold font-serif text-white">Reporte Oficial de Desempeño Formal</h3>
+                <span id="report-date" class="text-xs text-slate-400">Fecha</span>
+              </div>
+            </div>
+
+            <!-- Score Badge -->
+            <div class="text-center sm:text-right">
+              <div id="report-score-display" class="text-3xl sm:text-4xl font-extrabold font-serif text-gold-gradient">
+                100 / 100 pts
+              </div>
+              <span id="report-score-percentage" class="text-xs font-semibold text-slate-300">20 de 20 aciertos (100%)</span>
+            </div>
+          </div>
+
+          <!-- Datos del Estudiante -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 py-6 border-b border-slate-700/60 text-sm">
+            <div>
+              <span class="text-xs text-slate-400 block">Estudiante:</span>
+              <strong id="report-student-name" class="text-base text-amber-300 font-bold">Nombre</strong>
+            </div>
+            <div>
+              <span class="text-xs text-slate-400 block">Curso / Grado:</span>
+              <strong id="report-student-course" class="text-base text-amber-300 font-bold">Curso</strong>
+            </div>
+            <div class="sm:col-span-2">
+              <span class="text-xs text-slate-400 block">Reflexión sobre la Arquitectura Musical:</span>
+              <p id="report-student-reflection" class="text-slate-300 italic text-xs leading-relaxed mt-1">Reflexión</p>
+            </div>
+          </div>
+
+          <!-- Dictamen y Badge Dinámico -->
+          <div class="py-6 flex flex-col md:flex-row items-center gap-6">
+            <div id="report-badge-container" class="flex flex-col items-center justify-center flex-shrink-0 text-center">
+              <!-- Inyectado dinámicamente -->
+            </div>
+            <div class="space-y-1 text-center md:text-left">
+              <h4 id="report-result-title" class="text-2xl font-bold font-serif">Título del Resultado</h4>
+              <p id="report-result-message" class="text-sm leading-relaxed">Mensaje motivacional y pedagógico</p>
+            </div>
+          </div>
+
+          <!-- Desglose Pedagógico de Respuestas -->
+          <div class="pt-6 border-t border-slate-700/60 space-y-4">
+            <h4 class="text-sm font-bold uppercase tracking-wider text-amber-300">Desglose de Respuestas y Retroalimentación:</h4>
+            <div id="pedagogical-breakdown-list" class="space-y-2 max-h-96 overflow-y-auto pr-2">
+              <!-- Desglose inyectado dinámicamente -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Botones de Acción (Reintentar, Descargar PDF e Imprimir) -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 no-print pt-2">
+          <button id="btn-retry-quiz" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold transition-all flex items-center justify-center space-x-2 text-sm">
+            <span>🔄</span>
+            <span>Reintentar Evaluación</span>
+          </button>
+          
+          <button id="btn-download-pdf" class="w-full sm:w-auto btn-ciedi-gold px-7 py-3.5 rounded-xl font-bold transition-all flex items-center justify-center space-x-2 text-sm shadow-lg hover:scale-105">
+            <span>📥</span>
+            <span>Descargar Reporte en PDF</span>
+          </button>
+
+          <button id="btn-print-report" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-ciedi-gold/50 text-amber-300 font-bold transition-all flex items-center justify-center space-x-2 text-sm">
+            <span>🖨️</span>
+            <span>Imprimir / Vista Previa</span>
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       FOOTER INSTITUCIONAL
+       ========================================================================= -->
+  <footer class="glass-panel border-t border-slate-800 py-8 mt-12 text-center text-xs text-slate-400 no-print">
+    <div class="max-w-7xl mx-auto px-4 space-y-4 flex flex-col items-center">
+      <img src="Logo%20negativo%20horizontal.png" alt="Colegio CIEDI Logo" class="h-10 w-auto object-contain opacity-80 hover:opacity-100 transition-opacity">
+      <div class="space-y-1">
+        <p class="font-serif text-amber-300/90 font-bold text-sm">Colegio CIEDI — Departamento de Música</p>
+        <p class="text-slate-300">Masterclass: La Arquitectura de la Música • <strong>Prof. Orlando Gómez Alonso</strong></p>
+        <p class="text-[11px] text-slate-500">© 2026 Masterclass Interactiva: La Arquitectura de la Música. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>

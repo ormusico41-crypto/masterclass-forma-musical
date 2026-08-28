@@ -1,0 +1,303 @@
+/* ==========================================================================
+   CIEDI MUSIC MASTERCLASS - DESIGN SYSTEM & ANIMATIONS
+   "La Arquitectura de la Música: Masterclass Interactiva de Forma Musical"
+   ========================================================================== */
+
+:root {
+  /* CIEDI Corporate Palette */
+  --ciedi-navy-deep: #08101E;
+  --ciedi-navy-main: #0F1E36;
+  --ciedi-navy-surface: #172847;
+  --ciedi-navy-card: rgba(23, 40, 71, 0.75);
+  --ciedi-navy-light: #1E3A66;
+  
+  /* Gold Accents */
+  --ciedi-gold-primary: #D4AF37;
+  --ciedi-gold-light: #F59E0B;
+  --ciedi-gold-glow: rgba(212, 175, 55, 0.35);
+  
+  /* Scorecard Triad */
+  --ciedi-emerald: #10B981;
+  --ciedi-emerald-glow: rgba(16, 185, 129, 0.3);
+  --ciedi-amber: #F59E0B;
+  --ciedi-amber-glow: rgba(245, 158, 11, 0.3);
+  --ciedi-rose: #EF4444;
+  --ciedi-rose-glow: rgba(239, 68, 68, 0.3);
+  
+  /* Text */
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+  --text-gold: #FDE68A;
+  
+  /* Borders */
+  --border-gold: rgba(212, 175, 55, 0.25);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ciedi-navy-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ciedi-navy-light);
+  border-radius: 4px;
+  border: 1px solid var(--ciedi-gold-glow);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ciedi-gold-primary);
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: rgba(15, 30, 54, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-card {
+  background: rgba(23, 40, 71, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(212, 175, 55, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.4), 0 0 16px 0 var(--ciedi-gold-glow);
+}
+
+/* Gold Gradient Utilities */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #FFF6D6 0%, #D4AF37 50%, #B8860B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-badge {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(245, 158, 11, 0.05));
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: var(--ciedi-gold-primary);
+}
+
+/* Animations as required in Section 6 */
+
+/* 1. Shake/Vibration Effect (For Incorrect Answers) */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+  border-color: #EF4444 !important;
+  background-color: rgba(239, 68, 68, 0.15) !important;
+  box-shadow: 0 0 16px var(--ciedi-rose-glow) !important;
+}
+
+/* 2. Success Pop-In Effect (For Correct Answers) */
+@keyframes success-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+.animate-success {
+  animation: success-pop 0.35s ease-out;
+  border-color: #10B981 !important;
+  background-color: rgba(16, 185, 129, 0.18) !important;
+  box-shadow: 0 0 20px var(--ciedi-emerald-glow) !important;
+}
+
+/* 3. Subtle floating & pulse animations */
+@keyframes pulse-gold {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+  }
+}
+
+.glow-gold-pulse {
+  animation: pulse-gold 2.5s infinite;
+}
+
+/* Confetti Shower */
+@keyframes float-up {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  animation: float-up 3s linear infinite;
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* Tab Navigation Active State */
+.nav-tab-active {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(15, 30, 54, 0.8));
+  border-color: var(--ciedi-gold-primary);
+  color: #FFF6D6;
+  box-shadow: 0 0 18px var(--ciedi-gold-glow);
+}
+
+/* Musical Form Blocks */
+.form-block-a {
+  background: linear-gradient(135deg, #3B82F6, #1D4ED8);
+  color: white;
+}
+.form-block-b {
+  background: linear-gradient(135deg, #EC4899, #BE185D);
+  color: white;
+}
+.form-block-c {
+  background: linear-gradient(135deg, #10B981, #047857);
+  color: white;
+}
+.form-block-d {
+  background: linear-gradient(135deg, #F59E0B, #B45309);
+  color: white;
+}
+.form-block-intro {
+  background: linear-gradient(135deg, #6366F1, #4338CA);
+  color: white;
+}
+.form-block-outro {
+  background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+  color: white;
+}
+
+/* Dar vs Alzar Balance Meter */
+.meter-alzar {
+  background: linear-gradient(90deg, #38BDF8, #818CF8);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+}
+.meter-dar {
+  background: linear-gradient(90deg, #F59E0B, #EF4444);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+}
+
+/* Custom interactive buttons */
+.btn-ciedi-gold {
+  background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+  color: #08101E;
+  font-weight: 700;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.35);
+}
+
+.btn-ciedi-gold:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 22px rgba(212, 175, 55, 0.5);
+  background: linear-gradient(135deg, #FDE68A 0%, #D4AF37 100%);
+}
+
+.btn-ciedi-gold:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Score Card Triad Styles (for dynamic results) */
+.report-card-green {
+  background: linear-gradient(145deg, rgba(6, 78, 59, 0.85), rgba(15, 30, 54, 0.95));
+  border: 2px solid #10B981;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 30px rgba(16, 185, 129, 0.3);
+}
+
+.report-card-yellow {
+  background: linear-gradient(145deg, rgba(120, 53, 15, 0.85), rgba(15, 30, 54, 0.95));
+  border: 2px solid #F59E0B;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 30px rgba(245, 158, 11, 0.3);
+}
+
+.report-card-red {
+  background: linear-gradient(145deg, rgba(127, 29, 29, 0.85), rgba(15, 30, 54, 0.95));
+  border: 2px solid #EF4444;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 30px rgba(239, 68, 68, 0.3);
+}
+
+/* ==========================================================================
+   PRINT STYLES FOR STUDENT DIPLOMA / SCORECARD (window.print() & PDF)
+   ========================================================================== */
+@media print {
+  @page {
+    margin: 12mm 15mm;
+    size: A4 portrait;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    color: #0F1E36 !important;
+    font-size: 10.5pt !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Ocultar elementos que no deben imprimirse */
+  header, nav, footer, #theory-view, #listening-lab-view, #registration-card, #quiz-active-zone, .no-print, button, iframe, .confetti-piece {
+    display: none !important;
+  }
+
+  /* Sección del Reporte Imprimible */
+  #evaluation-view, #results-report-zone {
+    display: block !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-certificate-container {
+    background: #FFFFFF !important;
+    color: #0F1E36 !important;
+    border: 3px double #D4AF37 !important;
+    border-radius: 12px !important;
+    padding: 2rem !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-certificate-container * {
+    color: #0F1E36 !important;
+    text-shadow: none !important;
+  }
+
+  /* Asegurar que el desglose de preguntas se muestre completo sin scroll */
+  #pedagogical-breakdown-list {
+    max-height: none !important;
+    overflow: visible !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+
+  #pedagogical-breakdown-list > div {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    padding: 8px !important;
+    font-size: 9pt !important;
+    border: 1px solid #CBD5E1 !important;
+    background: #F8FAFC !important;
+  }
+
+  .text-gold-gradient {
+    -webkit-text-fill-color: #B8860B !important;
+    color: #B8860B !important;
+  }
+}
